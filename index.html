@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EPRO — Vaucher: 3 oylik obuna bepul</title>
+  <meta name="description" content="EPRO maxsus vaucheri: 3 oylik obuna bepul. Ma'lumotlaringizni qoldiring." />
+  <link rel="preload" as="image" href="assets/vaucher.webp" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --blue: #0a47e8;
+      --blue-dark: #0836b5;
+      --navy: #0a1640;
+      --gold: #e8b64a;
+      --text: #1b2236;
+      --muted: #5b6478;
+      --field: #f1f3f7;
+    }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--navy);
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Fon: vaucher rasmi, xiralashtirilgan */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -40px;
+      background: url("assets/vaucher.webp") center / cover no-repeat;
+      filter: blur(14px) brightness(.55);
+      transform: scale(1.05);
+      z-index: -2;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(10,22,64,.25), rgba(10,22,64,.75));
+      z-index: -1;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1180px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .voucher {
+      margin: 0;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(232,182,74,.35);
+    }
+    .voucher img { display: block; width: 100%; height: auto; }
+
+    .card {
+      background: #fff;
+      border-radius: 28px;
+      padding: 44px 44px 40px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.35);
+    }
+    .card h1 {
+      margin: 0 0 12px;
+      font-size: 34px;
+      line-height: 1.15;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -.01em;
+    }
+    .card .lead {
+      margin: 0 0 28px;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #1a1a1a, #2b2b2b);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    form { display: grid; gap: 16px; }
+    .field input {
+      width: 100%;
+      font: inherit;
+      font-size: 18px;
+      padding: 20px 22px;
+      border-radius: 16px;
+      border: 1.5px solid transparent;
+      background: var(--field);
+      color: var(--text);
+      outline: none;
+      transition: border-color .15s, background .15s, box-shadow .15s;
+    }
+    .field input::placeholder { color: #8a93a6; }
+    .field input:focus {
+      background: #fff;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(10,71,232,.12);
+    }
+    .field input[aria-invalid="true"] { border-color: #e03b3b; }
+
+    button[type="submit"], .btn {
+      font: inherit;
+      font-size: 19px;
+      font-weight: 700;
+      border: 0;
+      border-radius: 16px;
+      padding: 20px 24px;
+      cursor: pointer;
+      color: #fff;
+      background: var(--blue);
+      box-shadow: 0 14px 30px rgba(10,71,232,.35);
+      transition: background .15s, transform .05s;
+      text-decoration: none;
+      text-align: center;
+      display: block;
+    }
+    button[type="submit"]:hover, .btn:hover { background: var(--blue-dark); }
+    button[type="submit"]:active { transform: translateY(1px); }
+    button[disabled] { opacity: .7; cursor: progress; }
+
+    .error {
+      min-height: 20px;
+      margin: 0;
+      font-size: 14px;
+      color: #e03b3b;
+    }
+    .note { margin: 4px 0 0; font-size: 13px; color: #8a93a6; text-align: center; }
+
+    .success { display: none; text-align: center; }
+    .success.show { display: block; }
+    .success .icon {
+      width: 72px; height: 72px; margin: 0 auto 18px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      background: #e8f0ff; color: var(--blue);
+      font-size: 36px; font-weight: 800;
+    }
+    .success .actions { display: grid; gap: 12px; margin-top: 24px; }
+    .btn.secondary { background: #1b2236; box-shadow: none; }
+    .btn.secondary:hover { background: #000; }
+
+    @media (max-width: 900px) {
+      .wrap { grid-template-columns: 1fr; gap: 20px; max-width: 560px; }
+      .card { padding: 32px 24px 28px; border-radius: 22px; }
+      .card h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <figure class="voucher">
+      <img src="assets/vaucher.webp" width="1248" height="832"
+           alt="EPRO vaucher — maxsus skidka va bonus sertifikati: 3 oylik obuna bepul" />
+    </figure>
+
+    <section class="card" aria-live="polite">
+      <div id="formView">
+        <span class="badge">★ 3 oylik obuna bepul</span>
+        <h1>Vaucherni oling</h1>
+        <p class="lead">Ma’lumotlaringizni qoldiring — mutaxassisimiz tez orada siz bilan bog‘lanadi</p>
+
+        <form id="leadForm" novalidate>
+          <div class="field">
+            <input id="name" name="name" type="text" placeholder="Ismingiz" autocomplete="name" required maxlength="80" />
+          </div>
+          <div class="field">
+            <input id="phone" name="phone" type="tel" placeholder="+998" value="+998 " autocomplete="tel" inputmode="tel" required maxlength="20" />
+          </div>
+          <div class="field">
+            <input id="company" name="company" type="text" placeholder="Kompaniya nomi" autocomplete="organization" maxlength="120" />
+          </div>
+          <!-- spam-botlar uchun tuzoq (foydalanuvchiga ko'rinmaydi) -->
+          <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+
+          <p class="error" id="error" role="alert"></p>
+          <button type="submit" id="submitBtn">Yuborish</button>
+          <p class="note">Yuborgandan so‘ng Telegram guruhimizga yo‘naltirilasiz</p>
+        </form>
+      </div>
+
+      <div class="success" id="successView">
+        <div class="icon">✓</div>
+        <h1>Rahmat!</h1>
+        <p class="lead">Arizangiz qabul qilindi. Hozir Telegram guruhimizga yo‘naltirilasiz…</p>
+        <div class="actions">
+          <a class="btn" id="groupLink" href="#" target="_blank" rel="noopener">Guruhga qo‘shilish</a>
+          <a class="btn secondary" id="botLink" href="#" target="_blank" rel="noopener">Botni ochish</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var form = document.getElementById('leadForm');
+      var btn = document.getElementById('submitBtn');
+      var errorEl = document.getElementById('error');
+      var phone = document.getElementById('phone');
+
+      // Telefon raqamni +998 XX XXX XX XX ko'rinishida formatlash
+      function formatPhone(value) {
+        var digits = value.replace(/\D/g, '');
+        if (digits.indexOf('998') !== 0) digits = '998' + digits;
+        digits = digits.slice(0, 12);
+        var rest = digits.slice(3);
+        var out = '+998';
+        if (rest.length) out += ' ' + rest.slice(0, 2);
+        if (rest.length > 2) out += ' ' + rest.slice(2, 5);
+        if (rest.length > 5) out += ' ' + rest.slice(5, 7);
+        if (rest.length > 7) out += ' ' + rest.slice(7, 9);
+        return out;
+      }
+      phone.addEventListener('input', function () { phone.value = formatPhone(phone.value); });
+      phone.addEventListener('focus', function () { if (!phone.value.trim()) phone.value = '+998 '; });
+
+      function setError(msg, field) {
+        errorEl.textContent = msg || '';
+        form.querySelectorAll('input').forEach(function (i) { i.removeAttribute('aria-invalid'); });
+        if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); }
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = form.elements.name.value.trim();
+        var phoneDigits = phone.value.replace(/\D/g, '');
+        var company = form.elements.company.value.trim();
+
+        if (name.length < 2) return setError('Iltimos, ismingizni kiriting', form.elements.name);
+        if (phoneDigits.length !== 12) return setError('Telefon raqamni to‘liq kiriting', phone);
+        setError('');
+
+        btn.disabled = true;
+        btn.textContent = 'Yuborilmoqda…';
+
+        fetch('/.netlify/functions/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: name,
+            phone: '+' + phoneDigits,
+            company: company,
+            website: form.elements.website.value,
+            source: 'vaucher',
+            page: location.href
+          })
+        })
+          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+          .then(function (res) {
+            if (!res.ok || !res.data.ok) throw new Error(res.data && res.data.error);
+            var groupUrl = res.data.groupUrl;
+            var botUrl = res.data.botUrl;
+
+            document.getElementById('formView').style.display = 'none';
+            document.getElementById('successView').classList.add('show');
+
+            var g = document.getElementById('groupLink');
+            var b = document.getElementById('botLink');
+            if (groupUrl) g.href = groupUrl; else g.style.display = 'none';
+            if (botUrl) b.href = botUrl; else b.style.display = 'none';
+
+            // Avtomatik ravishda Telegram guruhiga (bo'lmasa botga) yo'naltirish
+            var target = groupUrl || botUrl;
+            if (target) setTimeout(function () { location.href = target; }, 1500);
+          })
+          .catch(function () {
+            setError('Xatolik yuz berdi. Iltimos, qaytadan urinib ko‘ring.');
+            btn.disabled = false;
+            btn.textContent = 'Yuborish';
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
