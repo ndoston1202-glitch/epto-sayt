@@ -37,7 +37,7 @@ exports.handler = async (event) => {
   }
 
   const groupUrl = TELEGRAM_GROUP_URL || '';
-  const botUrl = TELEGRAM_BOT_USERNAME ? `https://t.me/${TELEGRAM_BOT_USERNAME}?start=vaucher` : '';
+  const botUrl = TELEGRAM_BOT_USERNAME ? `https://t.me/${TELEGRAM_BOT_USERNAME}?start=demo` : '';
 
   // Spam-bot tuzog'i to'ldirilgan bo'lsa — jim muvaffaqiyat qaytaramiz
   if (data.website) return json(200, { ok: true, groupUrl, botUrl });
@@ -52,7 +52,7 @@ exports.handler = async (event) => {
 
   const date = new Date().toLocaleString('ru-RU', { timeZone: 'Asia/Tashkent' });
   const text = [
-    '🎟 <b>Yangi ariza — Vaucher (3 oy bepul)</b>',
+    '🎟 <b>Yangi ariza — Bepul demo</b>',
     '',
     `👤 <b>Ism:</b> ${esc(name)}`,
     `📞 <b>Telefon:</b> ${esc(phone)}`,

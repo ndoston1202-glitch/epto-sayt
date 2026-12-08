@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EPRO — Vaucher: 3 oylik obuna bepul</title>
+  <title>EPRO — Bepul demo</title>
   <meta name="description" content="EPRO maxsus vaucheri: 3 oylik obuna bepul. Ma'lumotlaringizni qoldiring." />
   <link rel="preload" as="image" href="assets/vaucher.webp" />
   <style>
@@ -36,7 +36,7 @@
       position: fixed;
       inset: -40px;
       background: url("assets/vaucher.webp") center / cover no-repeat;
-      filter: blur(14px) brightness(.55);
+      filter: blur(3px) brightness(.6);
       transform: scale(1.05);
       z-index: -2;
     }
@@ -50,20 +50,9 @@
 
     .wrap {
       width: 100%;
-      max-width: 1180px;
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 32px;
-      align-items: center;
+      max-width: 560px;
     }
 
-    .voucher {
-      margin: 0;
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(232,182,74,.35);
-    }
-    .voucher img { display: block; width: 100%; height: auto; }
 
     .card {
       background: #fff;
@@ -163,7 +152,7 @@
     .btn.secondary:hover { background: #000; }
 
     @media (max-width: 900px) {
-      .wrap { grid-template-columns: 1fr; gap: 20px; max-width: 560px; }
+      
       .card { padding: 32px 24px 28px; border-radius: 22px; }
       .card h1 { font-size: 28px; }
     }
@@ -171,15 +160,11 @@
 </head>
 <body>
   <main class="wrap">
-    <figure class="voucher">
-      <img src="assets/vaucher.webp" width="1248" height="832"
-           alt="EPRO vaucher — maxsus skidka va bonus sertifikati: 3 oylik obuna bepul" />
-    </figure>
 
     <section class="card" aria-live="polite">
       <div id="formView">
         <span class="badge">★ 3 oylik obuna bepul</span>
-        <h1>Vaucherni oling</h1>
+        <h1>Bepul demo</h1>
         <p class="lead">Ma’lumotlaringizni qoldiring — mutaxassisimiz tez orada siz bilan bog‘lanadi</p>
 
         <form id="leadForm" novalidate>
@@ -263,7 +248,7 @@
             phone: '+' + phoneDigits,
             company: company,
             website: form.elements.website.value,
-            source: 'vaucher',
+            source: 'bepul-demo',
             page: location.href
           })
         })
